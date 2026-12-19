@@ -174,10 +174,6 @@
         #privacy-modal iframe { width: 100%; height: 70vh; border: none; border-radius: 6px; background: var(--bg-dark); margin: 15px 0 20px; }
         #privacy-modal .privacy-modal-actions { display: flex; justify-content: flex-end; }
 
-        .pill-group { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-        .pill-btn { background: var(--input-bg); border: 1px solid var(--accent-grey); color: var(--text-white); padding: 10px 20px; border-radius: 20px; font-family: var(--font-body); font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; }
-        .pill-btn.active { background: var(--gold-accent); color: var(--bg-dark); border-color: var(--gold-accent); font-weight: 600; }
-
         .asap-toggle-box { display: flex; gap: 12px; align-items: center; position: relative; }
         .asap-btn { background: var(--gold-accent); color: var(--bg-dark); border: none; padding: 10px 22px; border-radius: 6px; font-weight: 700; cursor: pointer; }
         .asap-btn.inactive { background: var(--input-bg); color: var(--text-white); border: 1px solid var(--accent-grey); }
@@ -205,12 +201,7 @@
         .form-group label { font-family: var(--font-sub); text-transform: uppercase; font-size: 0.85rem; color: var(--text-grey); }
         .form-group input, .form-group select, .form-group textarea { background: var(--input-bg); border: 1px solid var(--accent-grey); color: var(--text-white); padding: 12px 14px; border-radius: 6px; font-family: var(--font-body); font-size: 0.95rem; }
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold-accent); }
-        .modal-section-title { font-family: var(--font-sub); text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold-accent); font-size: 0.9rem; margin: 20px 0 10px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 5px; }
         .modal-error-msg { display: none; background: rgba(220, 53, 69, 0.2); border: 1px solid #dc3545; color: #ff6b6b; padding: 12px 16px; border-radius: 6px; font-size: 0.9rem; margin-top: 15px; text-align: center; }
-
-        .checkbox-container { display: flex; align-items: flex-start; gap: 12px; margin-top: 10px; cursor: pointer; }
-        .checkbox-container input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold-accent); margin-top: 3px; cursor: pointer; flex-shrink: 0; }
-        .checkbox-container span { font-size: 0.85rem; color: var(--text-grey); line-height: 1.4; }
 
         footer { padding: 60px 5% 30px; background: #070708; text-align: center; }
         .footer-socials { display: flex; justify-content: center; gap: 25px; margin: 25px 0 15px; }
@@ -425,7 +416,7 @@
             <button class="modal-close" onclick="closeBookingModal()">&times;</button>
             <div class="modal-header">
                 <h2>Almost there</h2>
-                <p>Just a few quick questions before we get snapping — or email <strong style="color: var(--gold-accent);">info@clickmarketing.co.nz</strong> directly.</p>
+                <p>Enter your details to lock in the shoot — we'll email a quick link afterwards for access and any extra info. Or email <strong style="color: var(--gold-accent);">info@clickmarketing.co.nz</strong> directly.</p>
             </div>
             <div class="modal-pkg-summary">
                 <div>
@@ -440,13 +431,7 @@
                 <input type="hidden" name="selected_package" id="modal-input-package" value="Signature Showcase">
                 <input type="hidden" name="selected_addons" id="modal-input-addons" value="None">
                 <input type="hidden" name="total_price" id="modal-input-total" value="$1,099 NZD">
-                <input type="hidden" name="occupied_status" id="modal-input-occupied" value="Yes">
-                <input type="hidden" name="staged_status" id="modal-input-staged" value="Not staged">
-                <input type="hidden" name="lockbox_status" id="modal-input-lockbox" value="No">
-                <input type="hidden" name="access_coordinator" id="modal-input-access" value="Contact agent">
                 <input type="hidden" name="go_live_date" id="modal-input-date" value="ASAP">
-                <input type="hidden" name="first_avatar_video" id="modal-input-first-avatar" value="">
-                <input type="hidden" name="presenter_is_agent" id="modal-input-presenter-agent" value="Yes">
                 
                 <div class="form-grid">
                     <div class="form-group full">
@@ -474,120 +459,12 @@
                         <div class="asap-toggle-box">
                             <button type="button" class="asap-btn" id="modal-asap-btn" onclick="toggleModalAsap(true)">ASAP</button>
                             <span style="color: var(--text-grey); font-size: 0.9rem;">or pick a date</span>
-                            <div class="date-picker-trigger" id="date-trigger-btn" onclick="toggleCalendarPopup(event, 'goLive')">
+                            <div class="date-picker-trigger" id="date-trigger-btn" onclick="toggleCalendarPopup(event)">
                                 <i class="fa-regular fa-calendar-days" style="color: var(--gold-accent);"></i>
                                 <span id="selected-date-display">Select Date</span>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="modal-section-title">PROPERTY ACCESS</div>
-                
-                <div class="form-group full" style="margin-bottom: 15px;">
-                    <label>Is the property currently occupied?</label>
-                    <div class="pill-group">
-                        <button type="button" class="pill-btn active" onclick="setPill('occupied', 'Yes', this)">Yes</button>
-                        <button type="button" class="pill-btn" onclick="setPill('occupied', 'No', this)">No</button>
-                        <button type="button" class="pill-btn" onclick="setPill('occupied', 'Not sure', this)">Not sure</button>
-                    </div>
-                </div>
-
-                <div class="form-group full" id="modal-group-staged" style="display: none; margin-bottom: 15px;">
-                    <label>Will it be staged?</label>
-                    <div class="pill-group" id="staged-pill-group">
-                        <button type="button" class="pill-btn active" onclick="setStagedPill('Not staged', this)">Not Staged</button>
-                        <button type="button" class="pill-btn" onclick="setStagedPill('Staged / ready now', this)">Staged / Ready Now</button>
-                        <button type="button" class="pill-btn" onclick="setStagedPill('Not sure', this)">Not Sure</button>
-                    </div>
-                    <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
-                        <span style="color: var(--text-grey); font-size: 0.85rem;">Or pick staging date:</span>
-                        <div class="date-picker-trigger" id="stage-date-trigger-btn" onclick="toggleCalendarPopup(event, 'staging')">
-                            <i class="fa-regular fa-calendar-days" style="color: var(--gold-accent);"></i>
-                            <span id="selected-stage-date-display">Pick Staging Date</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group full" id="modal-group-lockbox" style="display: none; margin-bottom: 15px;">
-                    <label>Is there a lockbox on site?</label>
-                    <div class="pill-group">
-                        <button type="button" class="pill-btn" onclick="setPill('lockbox', 'Yes', this)">Yes</button>
-                        <button type="button" class="pill-btn active" onclick="setPill('lockbox', 'No', this)">No</button>
-                        <button type="button" class="pill-btn" onclick="setPill('lockbox', 'Not sure', this)">Not sure</button>
-                    </div>
-                </div>
-                <div class="form-grid" id="modal-group-lockbox-fields" style="display: none;">
-                    <div class="form-group"><label>Lockbox Code</label><input type="text" name="lockboxCode" placeholder="Code"></div>
-                    <div class="form-group"><label>Lockbox Location</label><input type="text" name="lockboxLocation" placeholder="Location"></div>
-                </div>
-
-                <div class="form-group full" id="modal-group-access-picker" style="margin-bottom: 15px;">
-                    <label>Who should Dan coordinate access with?</label>
-                    <div class="pill-group" id="access-pills-container" style="flex-direction: column; align-items: stretch;">
-                        <button type="button" class="pill-btn active" onclick="setPill('access', 'Contact agent', this)" id="pill-access-agent">Contact agent</button>
-                        <button type="button" class="pill-btn" onclick="setPill('access', 'Contact vendor', this)" id="pill-access-vendor">Contact vendor</button>
-                        <button type="button" class="pill-btn" onclick="setPill('access', 'Contact tenant', this)" id="pill-access-tenant">Contact tenant</button>
-                        <button type="button" class="pill-btn" onclick="setPill('access', 'Other', this)" id="pill-access-other">Other</button>
-                    </div>
-                </div>
-                <div class="form-grid" id="modal-vendor-fields" style="display: none;">
-                    <div class="form-group"><label>Vendor Email</label><input type="email" name="vendorEmail"></div>
-                    <div class="form-group"><label>Vendor Phone</label><input type="tel" name="vendorPhone" autocomplete="tel" inputmode="tel" pattern="[0-9+()\-\s]*"></div>
-                </div>
-                <div class="form-grid" id="modal-tenant-fields" style="display: none;">
-                    <div class="form-group"><label>Tenant Email</label><input type="email" name="tenantEmail"></div>
-                    <div class="form-group"><label>Tenant Phone</label><input type="tel" name="tenantPhone" autocomplete="tel" inputmode="tel" pattern="[0-9+()\-\s]*"></div>
-                </div>
-                <div class="form-group full" id="modal-other-fields" style="display: none;">
-                    <label>Please Provide Access Details</label>
-                    <input type="text" name="accessOtherDetails" placeholder="Key pickup or contact notes">
-                </div>
-
-                <!-- YOUR PERSONAL AI AVATAR SECTION -->
-                <div id="avatar-section" style="display: none;">
-                    <div class="modal-section-title">YOUR PERSONAL AI AVATAR</div>
-                    
-                    <div class="form-group full" style="margin-bottom: 15px;">
-                        <label>Is this your first avatar video with us? *</label>
-                        <div class="pill-group" id="first-avatar-pill-group">
-                            <button type="button" class="pill-btn" onclick="setPill('first_avatar', 'Yes', this)">Yes</button>
-                            <button type="button" class="pill-btn" onclick="setPill('first_avatar', 'No', this)">No</button>
-                        </div>
-                    </div>
-
-                    <div id="first-avatar-fields" style="display: none; margin-bottom: 15px;">
-                        <p style="color: var(--text-grey); font-size: 0.85rem; margin-bottom: 15px;">Great! After booking, we'll email a quick guide to record a short 2-minute video on your phone. That's all we need to create your personal AI avatar.</p>
-                        
-                        <div class="form-group full" style="margin-bottom: 15px;">
-                            <label>Is the agent named above the person appearing in the video?</label>
-                            <div class="pill-group">
-                                <button type="button" class="pill-btn active" onclick="setPill('presenter_agent', 'Yes', this)">Yes</button>
-                                <button type="button" class="pill-btn" onclick="setPill('presenter_agent', 'No', this)">No</button>
-                            </div>
-                        </div>
-
-                        <div class="form-grid" id="presenter-custom-fields" style="display: none; margin-bottom: 15px;">
-                            <div class="form-group">
-                                <label for="modal-presenter-name">Presenter's Name *</label>
-                                <input type="text" id="modal-presenter-name" name="presenter_name">
-                            </div>
-                            <div class="form-group">
-                                <label for="modal-presenter-email">Presenter's Email *</label>
-                                <input type="email" id="modal-presenter-email" name="presenter_email">
-                            </div>
-                        </div>
-
-                        <label class="checkbox-container">
-                            <input type="checkbox" id="modal-avatar-consent" name="avatar_consent" value="Agreed">
-                            <span>I confirm the presenter agrees to Click Marketing creating a personal AI avatar (digital twin) from their recorded video and voice. The avatar will only be used to produce marketing videos requested by the presenter, the presenter will complete a short identity verification, and the avatar can be deleted on request.</span>
-                        </label>
-                    </div>
-                </div>
-
-                <div class="form-group full" style="margin-top: 20px;">
-                    <label>Are there any other special instructions for this job?</label>
-                    <textarea name="specialInstructions" rows="3" placeholder="Access details, pet notes, or listing reel notes..."></textarea>
                 </div>
 
                 <div style="margin-top: 25px;">
@@ -744,7 +621,6 @@
         /* Scroll so an element sits just below the fixed header (all browsers/devices) */
         function scrollToElement(target, gap) {
             if (!target) return;
-            // offsetTop ignores CSS transforms (AOS), so the target is stable
             let y = 0, el = target;
             while (el) { y += el.offsetTop; el = el.offsetParent; }
             const header = document.querySelector('header');
@@ -757,7 +633,6 @@
         function scrollToHeading(sectionId) {
             const section = document.getElementById(sectionId);
             if (!section) return;
-            // Reveal AOS-animated elements first so their entrance animation doesn't hide the heading
             section.querySelectorAll('[data-aos]').forEach(el => el.classList.add('aos-animate'));
             scrollToElement(section.querySelector('h2') || section, 24);
         }
@@ -833,7 +708,6 @@
         let currentPackageKey = '';
         let activeAddons = new Set();
         let isStickyDismissed = false;
-        let lastSelectedAccessOption = 'Contact agent';
 
         const todayDateObj = new Date();
         const startYear = todayDateObj.getFullYear();
@@ -841,12 +715,7 @@
         let currYear = startYear;
         let currMonth = startMonth;
         const todayDay = todayDateObj.getDate();
-        let activeCalendarMode = 'goLive';
-
-        let selectedDates = {
-            goLive: null,
-            staging: null
-        };
+        let selectedGoLiveDate = null;
 
         const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
 
@@ -878,31 +747,6 @@
             });
         }
 
-        function checkAvatarSectionVisibility() {
-            const isAvatarPackage = (currentPackageKey === 'showcase' || currentPackageKey === 'elite');
-            const isAvatarAddonSelected = (activeAddons.has('listing_reel') || activeAddons.has('elite_avatar'));
-            const avatarSection = document.getElementById('avatar-section');
-
-            if (isAvatarPackage || isAvatarAddonSelected) {
-                avatarSection.style.display = 'block';
-            } else {
-                avatarSection.style.display = 'none';
-                document.getElementById('modal-input-first-avatar').value = '';
-                const firstPills = document.getElementById('first-avatar-pill-group').querySelectorAll('.pill-btn');
-                firstPills.forEach(b => b.classList.remove('active'));
-                
-                document.getElementById('first-avatar-fields').style.display = 'none';
-                document.getElementById('modal-avatar-consent').required = false;
-                document.getElementById('modal-avatar-consent').checked = false;
-                
-                document.getElementById('presenter-custom-fields').style.display = 'none';
-                document.getElementById('modal-presenter-name').required = false;
-                document.getElementById('modal-presenter-name').value = '';
-                document.getElementById('modal-presenter-email').required = false;
-                document.getElementById('modal-presenter-email').value = '';
-            }
-        }
-
         function selectPackage(key, price) {
             playSubtleCameraClick();
             currentPackageKey = key;
@@ -925,7 +769,6 @@
 
             renderAddonsPanel();
             calculateTotal();
-            checkAvatarSectionVisibility();
             const panel = document.getElementById('addons-panel');
             panel.style.display = 'block';
             if (!isStickyDismissed) document.getElementById('sticky-bar').classList.add('active');
@@ -937,7 +780,6 @@
             if (activeAddons.has(id)) activeAddons.delete(id);
             else activeAddons.add(id);
             calculateTotal();
-            checkAvatarSectionVisibility();
         }
 
         function calculateTotal() {
@@ -965,9 +807,7 @@
 
         function updateEmailSubject() {
             const addr = document.getElementById('modal-address').value.trim();
-            const isFirstAvatar = document.getElementById('modal-input-first-avatar').value === 'Yes';
-            const prefix = isFirstAvatar ? '[NEW AVATAR] ' : '';
-            document.getElementById('modal-email-subject').value = addr ? `${prefix}New Booking Request — ${addr}` : `${prefix}New Booking Request — Click Marketing`;
+            document.getElementById('modal-email-subject').value = addr ? `New Booking Request — ${addr}` : `New Booking Request — Click Marketing`;
         }
 
         function updateReplyToEmail() {
@@ -987,7 +827,6 @@
             }
             playSubtleCameraClick();
             calculateTotal();
-            checkAvatarSectionVisibility();
             document.getElementById('modal-error-display').style.display = 'none';
             document.getElementById('booking-modal').classList.add('active');
         }
@@ -1039,29 +878,21 @@
                 asapBtn.classList.remove('inactive');
                 document.getElementById('selected-date-display').innerText = 'Select Date';
                 document.getElementById('modal-input-date').value = 'ASAP';
-                selectedDates.goLive = null;
+                selectedGoLiveDate = null;
                 closeCalendarPopup();
             }
         }
 
-        function toggleCalendarPopup(e, mode) {
+        function toggleCalendarPopup(e) {
             e.stopPropagation();
             playSubtleCameraClick();
-            activeCalendarMode = mode || 'goLive';
             const popup = document.getElementById('cal-popup');
-            
-            if (activeCalendarMode === 'staging') {
-                const trigger = document.getElementById('stage-date-trigger-btn');
-                trigger.appendChild(popup);
-            } else {
-                const trigger = document.getElementById('date-trigger-btn');
-                trigger.appendChild(popup);
-            }
+            const trigger = document.getElementById('date-trigger-btn');
+            trigger.appendChild(popup);
 
-            const activeDate = selectedDates[activeCalendarMode];
-            if (activeDate) {
-                currYear = activeDate.year;
-                currMonth = activeDate.month;
+            if (selectedGoLiveDate) {
+                currYear = selectedGoLiveDate.year;
+                currMonth = selectedGoLiveDate.month;
             } else {
                 currYear = startYear;
                 currMonth = startMonth;
@@ -1079,7 +910,7 @@
 
         document.addEventListener('click', function(e) {
             const popup = document.getElementById('cal-popup');
-            if (popup && !popup.contains(e.target) && !e.target.closest('#date-trigger-btn') && !e.target.closest('#stage-date-trigger-btn')) {
+            if (popup && !popup.contains(e.target) && !e.target.closest('#date-trigger-btn')) {
                 closeCalendarPopup();
             }
         });
@@ -1087,11 +918,7 @@
         function renderCalendar() {
             document.getElementById('cal-month-year').innerText = `${monthNames[currMonth]} ${currYear}`;
             const prevBtn = document.getElementById('cal-prev-btn');
-            if (currYear === startYear && currMonth === startMonth) {
-                prevBtn.disabled = true;
-            } else {
-                prevBtn.disabled = false;
-            }
+            prevBtn.disabled = (currYear === startYear && currMonth === startMonth);
 
             const grid = document.getElementById('cal-grid-days');
             grid.innerHTML = `
@@ -1102,13 +929,11 @@
             const offset = (firstDay === 0) ? 6 : firstDay - 1;
             const daysInMonth = new Date(currYear, currMonth + 1, 0).getDate();
 
-            const activeSel = selectedDates[activeCalendarMode];
-
             for (let i = 0; i < offset; i++) grid.innerHTML += `<div class="cal-day empty"></div>`;
             for (let d = 1; d <= daysInMonth; d++) {
                 const isPast = (currYear < startYear) || (currYear === startYear && currMonth < startMonth) || (currYear === startYear && currMonth === startMonth && d < todayDay);
                 const isToday = (currYear === startYear && currMonth === startMonth && d === todayDay);
-                const isSelected = activeSel && (activeSel.year === currYear && activeSel.month === currMonth && activeSel.day === d);
+                const isSelected = selectedGoLiveDate && (selectedGoLiveDate.year === currYear && selectedGoLiveDate.month === currMonth && selectedGoLiveDate.day === d);
 
                 if (isPast) {
                     grid.innerHTML += `<div class="cal-day disabled">${d}</div>`;
@@ -1139,163 +964,12 @@
 
         function selectCalendarDate(day) {
             playSubtleCameraClick();
-            const monthStr = monthNames[currMonth];
-            const dateVal = `${day} ${monthStr} ${currYear}`;
-
-            selectedDates[activeCalendarMode] = {
-                day: day,
-                month: currMonth,
-                year: currYear
-            };
-
-            if (activeCalendarMode === 'staging') {
-                document.getElementById('selected-stage-date-display').innerText = dateVal;
-                document.getElementById('modal-input-staged').value = `Staging date: ${dateVal}`;
-                const stagedPills = document.getElementById('staged-pill-group').querySelectorAll('.pill-btn');
-                stagedPills.forEach(b => b.classList.remove('active'));
-            } else {
-                document.getElementById('selected-date-display').innerText = dateVal;
-                document.getElementById('modal-input-date').value = dateVal;
-                document.getElementById('modal-asap-btn').classList.add('inactive');
-            }
+            const dateVal = `${day} ${monthNames[currMonth]} ${currYear}`;
+            selectedGoLiveDate = { day: day, month: currMonth, year: currYear };
+            document.getElementById('selected-date-display').innerText = dateVal;
+            document.getElementById('modal-input-date').value = dateVal;
+            document.getElementById('modal-asap-btn').classList.add('inactive');
             closeCalendarPopup();
-        }
-
-        function setStagedPill(value, btnEl) {
-            playSubtleCameraClick();
-            const group = btnEl.parentElement;
-            group.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-            btnEl.classList.add('active');
-            
-            selectedDates.staging = null;
-            document.getElementById('selected-stage-date-display').innerText = 'Pick Staging Date';
-            document.getElementById('modal-input-staged').value = value;
-        }
-
-        function restoreAccessOption() {
-            document.getElementById('modal-vendor-fields').style.display = 'none';
-            document.getElementById('modal-tenant-fields').style.display = 'none';
-            document.getElementById('modal-other-fields').style.display = 'none';
-
-            document.getElementById('modal-group-access-picker').style.display = 'block';
-            document.getElementById('modal-input-access').value = lastSelectedAccessOption;
-            
-            const accessPills = document.getElementById('access-pills-container').querySelectorAll('.pill-btn');
-            accessPills.forEach(b => b.classList.remove('active'));
-
-            if (lastSelectedAccessOption === 'Contact vendor') {
-                document.getElementById('pill-access-vendor').classList.add('active');
-                document.getElementById('modal-vendor-fields').style.display = 'grid';
-            } else if (lastSelectedAccessOption === 'Contact tenant') {
-                document.getElementById('pill-access-tenant').classList.add('active');
-                document.getElementById('modal-tenant-fields').style.display = 'grid';
-            } else if (lastSelectedAccessOption === 'Other') {
-                document.getElementById('pill-access-other').classList.add('active');
-                document.getElementById('modal-other-fields').style.display = 'block';
-            } else {
-                document.getElementById('pill-access-agent').classList.add('active');
-            }
-        }
-
-        function setPill(type, value, btnEl) {
-            playSubtleCameraClick();
-            const group = btnEl.parentElement;
-            group.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-            btnEl.classList.add('active');
-
-            if (type === 'occupied') {
-                document.getElementById('modal-input-occupied').value = value;
-                const stagedGroup = document.getElementById('modal-group-staged');
-                const lockboxGroup = document.getElementById('modal-group-lockbox');
-
-                if (value === 'No') {
-                    stagedGroup.style.display = 'block';
-                    lockboxGroup.style.display = 'block';
-                    document.getElementById('pill-access-tenant').style.display = 'none';
-                    
-                    if (lastSelectedAccessOption === 'Contact tenant') {
-                        lastSelectedAccessOption = 'Contact agent';
-                        if (document.getElementById('modal-input-lockbox').value !== 'Yes') {
-                            restoreAccessOption();
-                        }
-                    }
-                } else {
-                    stagedGroup.style.display = 'none';
-                    document.getElementById('modal-input-staged').value = 'Not staged';
-                    selectedDates.staging = null;
-                    const stagedPills = document.getElementById('staged-pill-group').querySelectorAll('.pill-btn');
-                    stagedPills.forEach(b => b.classList.remove('active'));
-                    stagedPills[0].classList.add('active');
-                    document.getElementById('selected-stage-date-display').innerText = 'Pick Staging Date';
-
-                    lockboxGroup.style.display = 'none';
-                    document.getElementById('modal-input-lockbox').value = 'No';
-                    document.getElementById('modal-group-lockbox-fields').style.display = 'none';
-                    document.getElementById('pill-access-tenant').style.display = 'inline-block';
-                    
-                    restoreAccessOption();
-                }
-            } 
-            else if (type === 'lockbox') {
-                document.getElementById('modal-input-lockbox').value = value;
-                if (value === 'Yes') {
-                    document.getElementById('modal-group-lockbox-fields').style.display = 'grid';
-                    document.getElementById('modal-group-access-picker').style.display = 'none';
-                    document.getElementById('modal-vendor-fields').style.display = 'none';
-                    document.getElementById('modal-tenant-fields').style.display = 'none';
-                    document.getElementById('modal-other-fields').style.display = 'none';
-                    document.getElementById('modal-input-access').value = 'Not required – lockbox access';
-                } else {
-                    document.getElementById('modal-group-lockbox-fields').style.display = 'none';
-                    restoreAccessOption();
-                }
-            } 
-            else if (type === 'access') {
-                lastSelectedAccessOption = value;
-                document.getElementById('modal-input-access').value = value;
-                document.getElementById('modal-vendor-fields').style.display = (value === 'Contact vendor') ? 'grid' : 'none';
-                document.getElementById('modal-tenant-fields').style.display = (value === 'Contact tenant') ? 'grid' : 'none';
-                document.getElementById('modal-other-fields').style.display = (value === 'Other') ? 'block' : 'none';
-            }
-            else if (type === 'first_avatar') {
-                document.getElementById('modal-input-first-avatar').value = value;
-                updateEmailSubject();
-                const firstFields = document.getElementById('first-avatar-fields');
-                const consentCheckbox = document.getElementById('modal-avatar-consent');
-
-                if (value === 'Yes') {
-                    firstFields.style.display = 'block';
-                    consentCheckbox.required = true;
-                } else {
-                    firstFields.style.display = 'none';
-                    consentCheckbox.required = false;
-                    consentCheckbox.checked = false;
-                    
-                    document.getElementById('presenter-custom-fields').style.display = 'none';
-                    document.getElementById('modal-presenter-name').required = false;
-                    document.getElementById('modal-presenter-name').value = '';
-                    document.getElementById('modal-presenter-email').required = false;
-                    document.getElementById('modal-presenter-email').value = '';
-                }
-            }
-            else if (type === 'presenter_agent') {
-                document.getElementById('modal-input-presenter-agent').value = value;
-                const customFields = document.getElementById('presenter-custom-fields');
-                const pName = document.getElementById('modal-presenter-name');
-                const pEmail = document.getElementById('modal-presenter-email');
-
-                if (value === 'No') {
-                    customFields.style.display = 'grid';
-                    pName.required = true;
-                    pEmail.required = true;
-                } else {
-                    customFields.style.display = 'none';
-                    pName.required = false;
-                    pName.value = '';
-                    pEmail.required = false;
-                    pEmail.value = '';
-                }
-            }
         }
 
         async function handleBookingSubmit(e) {
@@ -1304,7 +978,6 @@
             const submitBtn = document.getElementById('modal-submit-btn');
             const errorMsg = document.getElementById('modal-error-display');
 
-            // Collect elements inside hidden containers and temporarily disable them for validation & FormData
             const disabledElements = [];
             for (let i = 0; i < form.elements.length; i++) {
                 const el = form.elements[i];
@@ -1317,18 +990,7 @@
             }
 
             try {
-                // 3. VALIDATE ONLY WHAT'S SHOWN
                 if (typeof form.reportValidity === 'function' && !form.reportValidity()) {
-                    return;
-                }
-
-                const isAvatarVisible = document.getElementById('avatar-section').style.display !== 'none';
-                const firstAvatarVal = document.getElementById('modal-input-first-avatar').value;
-
-                if (isAvatarVisible && !firstAvatarVal) {
-                    errorMsg.innerText = "Please answer 'Is this your first avatar video with us?' before sending.";
-                    errorMsg.style.display = 'block';
-                    document.getElementById('avatar-section').scrollIntoView({ behavior: 'smooth' });
                     return;
                 }
 
@@ -1339,47 +1001,20 @@
                 const rawFormData = new FormData(form);
                 const formData = new FormData();
 
-                // Values for checking active sections
-                const accessVal = document.getElementById('modal-input-access').value;
-                const occupiedVal = document.getElementById('modal-input-occupied').value;
-                const lockboxVal = document.getElementById('modal-input-lockbox').value;
-                const lockboxGroupVisible = document.getElementById('modal-group-lockbox').style.display !== 'none';
-                const presenterIsAgentVal = document.getElementById('modal-input-presenter-agent').value;
-
                 for (let [key, value] of rawFormData.entries()) {
-                    // 1. ONLY SEND FIELDS FOR THE SELECTED OPTIONS
-                    if ((key === 'vendorEmail' || key === 'vendorPhone') && (accessVal !== 'Contact vendor' || (lockboxGroupVisible && lockboxVal === 'Yes'))) continue;
-                    if ((key === 'tenantEmail' || key === 'tenantPhone') && (accessVal !== 'Contact tenant' || (lockboxGroupVisible && lockboxVal === 'Yes') || occupiedVal === 'No')) continue;
-                    if (key === 'accessOtherDetails' && (accessVal !== 'Other' || (lockboxGroupVisible && lockboxVal === 'Yes'))) continue;
-                    if ((key === 'lockboxCode' || key === 'lockboxLocation') && (!lockboxGroupVisible || lockboxVal !== 'Yes')) continue;
-                    if (key === 'staged_status' && occupiedVal !== 'No') continue;
-                    
-                    if ((key === 'presenter_name' || key === 'presenter_email') && (!isAvatarVisible || firstAvatarVal !== 'Yes' || presenterIsAgentVal !== 'No')) continue;
-                    if ((key === 'first_avatar_video' || key === 'presenter_is_agent' || key === 'avatar_consent') && !isAvatarVisible) continue;
-
-                    // 2. DROP EMPTY FIELDS
-                    if (typeof value === 'string' && value.trim() === '') {
-                        continue;
-                    }
-
+                    if (typeof value === 'string' && value.trim() === '') continue;
                     formData.append(key, value);
                 }
 
                 const response = await fetch(form.action, {
                     method: 'POST',
                     body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                    headers: { 'Accept': 'application/json' }
                 });
 
                 if (response.ok) {
                     try { sessionStorage.setItem('cm_lead_pending', '1'); } catch(err) {}
-                    if (isAvatarVisible && firstAvatarVal === 'Yes') {
-                        window.location.href = 'thank-you.html?avatar=new';
-                    } else {
-                        window.location.href = 'thank-you.html';
-                    }
+                    window.location.href = 'thank-you.html';
                 } else {
                     const data = await response.json().catch(() => null);
                     console.error('Formspree Booking Submission Error:', response.status, data);
@@ -1401,7 +1036,6 @@
                 submitBtn.disabled = false;
                 submitBtn.innerText = 'Send Booking Request';
             } finally {
-                // Re-enable elements so input state is preserved for user toggling
                 for (let i = 0; i < disabledElements.length; i++) {
                     disabledElements[i].disabled = false;
                 }
@@ -1414,7 +1048,6 @@
             const submitBtn = document.getElementById('partner-submit-btn');
             const errorMsg = document.getElementById('partner-error-display');
 
-            // Collect elements inside hidden containers and temporarily disable them for validation & FormData
             const disabledElements = [];
             for (let i = 0; i < form.elements.length; i++) {
                 const el = form.elements[i];
@@ -1427,7 +1060,6 @@
             }
 
             try {
-                // 3. VALIDATE ONLY WHAT'S SHOWN
                 if (typeof form.reportValidity === 'function' && !form.reportValidity()) {
                     return;
                 }
@@ -1440,20 +1072,14 @@
                 const formData = new FormData();
 
                 for (let [key, value] of rawFormData.entries()) {
-                    // DROP EMPTY FIELDS
-                    if (typeof value === 'string' && value.trim() === '') {
-                        continue;
-                    }
-
+                    if (typeof value === 'string' && value.trim() === '') continue;
                     formData.append(key, value);
                 }
 
                 const response = await fetch(form.action, {
                     method: 'POST',
                     body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                    headers: { 'Accept': 'application/json' }
                 });
 
                 if (response.ok) {
@@ -1480,7 +1106,6 @@
                 submitBtn.disabled = false;
                 submitBtn.innerText = 'Send Enquiry';
             } finally {
-                // Re-enable elements so input state is preserved for user toggling
                 for (let i = 0; i < disabledElements.length; i++) {
                     disabledElements[i].disabled = false;
                 }
