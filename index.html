@@ -70,7 +70,7 @@
             background: rgba(11, 11, 12, 0.95); position: fixed; width: 100%; top: 0; z-index: 1000;
             border-bottom: 1px solid var(--accent-grey); backdrop-filter: blur(10px);
         }
-        .logo-container img { height: 121px; width: auto; display: block; filter: contrast(1.4); mix-blend-mode: screen; transition: height 0.3s ease; cursor: pointer; }
+        .logo-container img { height: 121px; width: auto; display: block; filter: contrast(1.4); mix-blend-mode: screen; transition: height 0.3s ease; }
         .header-actions { display: flex; align-items: center; gap: 15px; }
         nav ul { display: flex; list-style: none; gap: 30px; }
         nav a { font-family: var(--font-sub); font-size: 1.05rem; text-transform: uppercase; letter-spacing: 1px; }
@@ -85,7 +85,7 @@
         .cta-btn.gold-btn:hover { background: #d4b045; color: var(--bg-dark); }
 
         .hero { padding: 180px 5% 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; overflow-x: clip; }
-        .hero-tagline { font-family: var(--font-sub); font-size: 1.4rem; color: var(--gold-accent); text-transform: uppercase; margin-bottom: 15px; letter-spacing: 2px; }
+        .hero-tagline { font-family: var(--font-sub); font-size: 1.4rem; color: var(--text-grey); text-transform: uppercase; margin-bottom: 15px; letter-spacing: 2px; }
         .hero-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
         .hero-text p { font-size: 1.1rem; color: var(--text-grey); margin-bottom: 35px; max-width: 560px; }
 
@@ -118,9 +118,7 @@
         .about-card { background: var(--card-bg); padding: 40px; border-radius: 6px; border: 1px solid var(--accent-grey); }
         .about-card p { font-size: 1.05rem; color: var(--accent-silver); margin-bottom: 20px; }
         .highlight-box { background: #1C1D20; border-left: 4px solid var(--text-white); padding: 20px; margin-top: 25px; border-radius: 0 4px 4px 0; }
-        .about-read-more-btn { display: none; }
 
-        .pkg-quick-select-pills { display: none; }
         .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         .pkg-card { background: var(--card-bg); border: 1px solid var(--accent-grey); border-radius: 8px; padding: 35px 25px; position: relative; display: flex; flex-direction: column; transition: all 0.3s ease; cursor: pointer; }
         .pkg-card:hover { border-color: var(--text-grey); }
@@ -165,7 +163,7 @@
         .modal-pkg-summary h3 { font-size: 1.4rem; }
         .modal-pkg-summary .price { font-family: var(--font-heading); font-size: 2rem; color: var(--gold-accent); }
 
-        /* Custom Modal Styles for Flyer, Privacy, and QR Share */
+        /* Custom Modal Styles for Flyer and Privacy */
         #flyer-modal .modal-container { max-width: 760px; max-height: 90vh; display: flex; flex-direction: column; }
         #flyer-modal .flyer-body-scroll { overflow-y: auto; max-height: 75vh; margin: 15px 0 20px; border: 1px solid var(--accent-grey); border-radius: 6px; }
         #flyer-modal .flyer-body-scroll img { width: 100%; height: auto; display: block; }
@@ -175,13 +173,6 @@
         #privacy-modal .modal-container { max-width: 820px; max-height: 90vh; display: flex; flex-direction: column; }
         #privacy-modal iframe { width: 100%; height: 70vh; border: none; border-radius: 6px; background: var(--bg-dark); margin: 15px 0 20px; }
         #privacy-modal .privacy-modal-actions { display: flex; justify-content: flex-end; }
-
-        #qr-modal { z-index: 3000; }
-        #qr-modal .modal-container { max-width: 420px; background: #FFFFFF; color: var(--bg-dark); text-align: center; padding: 35px 25px; border-radius: 16px; }
-        #qr-modal .modal-close { color: #000000; }
-        #qr-modal h3 { font-family: var(--font-heading); text-transform: uppercase; font-size: 1.35rem; color: #000000; margin-bottom: 15px; letter-spacing: 0.5px; }
-        #qr-modal img { width: 320px; max-width: 80vw; height: auto; display: block; margin: 0 auto; background: #FFFFFF; padding: 10px; border-radius: 8px; }
-        #qr-modal p { font-family: var(--font-sub); text-transform: uppercase; letter-spacing: 1px; color: #555555; font-size: 0.95rem; margin-top: 15px; font-weight: 700; }
 
         .pill-group { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
         .pill-btn { background: var(--input-bg); border: 1px solid var(--accent-grey); color: var(--text-white); padding: 10px 20px; border-radius: 20px; font-family: var(--font-body); font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; }
@@ -195,11 +186,6 @@
 
         .calendar-popup { display: none; position: absolute; top: 48px; left: 0; z-index: 4000; background: #181B22; border: 1px solid var(--gold-accent); border-radius: 8px; padding: 15px; width: 290px; box-shadow: 0 10px 25px rgba(0,0,0,0.8); }
         .calendar-popup.active { display: block; }
-        @media (max-width: 900px) {
-            /* Mobile: show the calendar centred on screen instead of off to the side */
-            .calendar-popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(320px, 92vw); max-height: 90vh; overflow-y: auto; z-index: 5000;
-                box-shadow: 0 0 0 100vmax rgba(0,0,0,0.6), 0 10px 25px rgba(0,0,0,0.8); }
-        }
         .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .cal-title { font-family: var(--font-sub); font-weight: 700; text-transform: uppercase; font-size: 1rem; color: var(--gold-accent); }
         .cal-nav-btn { background: var(--accent-grey); border: none; color: var(--text-white); width: 28px; height: 28px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -234,12 +220,7 @@
         .footer-flyer-link:hover { text-decoration: underline; color: #FFF; }
         .footer-copy { color: var(--text-grey); font-size: 0.85rem; margin-top: 15px; }
 
-        /* Mobile: trust strip scrolls continuously so all badges are seen */
-        .trust-item.trust-clone { display: none; }
-        .hero-cta-mobile { display: none; }
-        @media (max-width: 900px) {
-            .hero-cta-desktop { display: none; }
-            .hero-cta-mobile { display: block; width: 100%; text-align: center; }
+        @media (max-width: 850px) {
             .logo-container img { height: 70px; }
             .header-actions .gold-btn { display: none; }
             .hero { padding-top: 120px; grid-template-columns: 1fr; }
@@ -252,45 +233,14 @@
             .partner-office-block { padding: 25px 15px; }
             #flyer-modal .modal-container, #privacy-modal .modal-container { padding: 25px 15px; }
             #privacy-modal iframe { height: 60vh; }
-
-            .trust-bar { padding-left: 0; padding-right: 0;
-                -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
-                        mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%); }
-            .trust-grid { overflow-x: auto; justify-content: flex-start; gap: 0; animation: none;
-                scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
-            .trust-grid::-webkit-scrollbar { display: none; }
-            .trust-item, .trust-item.trust-clone { display: flex; flex: 0 0 auto; width: 150px; min-width: 150px; padding: 5px 8px; }
-
-            /* Mobile Package Quick-Select Pills & Swipeable Grid */
-            .pkg-quick-select-pills { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; margin: -25px 0 25px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
-            .pkg-quick-select-pills::-webkit-scrollbar { display: none; }
-            .pkg-quick-select-pills > .pkg-pill-nav:first-child { margin-left: auto; }
-            .pkg-quick-select-pills > .pkg-pill-nav:last-child { margin-right: auto; }
-            .pkg-pill-nav { background: transparent; border: 1px solid var(--gold-accent); color: var(--gold-accent); padding: 7px 10px; border-radius: 20px; font-family: var(--font-sub); text-transform: uppercase; font-weight: 700; font-size: 0.75rem; white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: all 0.2s ease; }
-            .pkg-pill-nav.active { background: var(--gold-accent); color: var(--bg-dark); }
-            @media (max-width: 380px) {
-                .pkg-quick-select-pills { gap: 4px; padding: 0 2px; }
-                .pkg-pill-nav { font-size: 0.68rem; padding: 6px 8px; }
-            }
-
-            .packages-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; gap: 16px; padding: 20px 7.5% 10px; margin-left: -5%; margin-right: -5%; width: calc(100% + 10%); scrollbar-width: none; -ms-overflow-style: none; }
-            .packages-grid::-webkit-scrollbar { display: none; }
-            .pkg-card { flex: 0 0 85%; scroll-snap-align: center; margin-top: 15px; }
-
-            /* Mobile Read More Toggle for About Cards */
-            .about-read-more-btn { display: inline-block; color: var(--gold-accent); font-family: var(--font-sub); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; margin-top: -10px; margin-bottom: 15px; cursor: pointer; background: transparent; border: none; }
-            .about-expandable-content { display: none; }
-            .about-expandable-content.expanded { display: block; }
         }
-        @keyframes trustScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-        @media (prefers-reduced-motion: reduce) { .trust-grid { animation: none !important; overflow-x: auto !important; } }
     </style>
 </head>
 <body>
     <!-- HEADER -->
     <header>
-        <div class="logo-container" onclick="openQrModal()" aria-label="Show QR code to share this website">
-            <img src="logo.png" alt="Click Marketing Logo">
+        <div class="logo-container">
+            <a href="#"><img src="logo.png" alt="Click Marketing Logo"></a>
         </div>
         <nav>
             <ul>
@@ -311,7 +261,7 @@
             <div class="hero-tagline">Marketing evolved, made to click</div>
             <h1>REAL ESTATE PHOTOGRAPHY & VIDEOGRAPHY</h1>
             <p>High-speed HDR photography, cinematic walkthroughs, 4K aerial drone suites, and hands-off AI digital twin presentations built to streamline your marketing and accelerate time-to-market.</p>
-            <button type="button" class="cta-btn gold-btn hero-cta-desktop" onclick="scrollToPackages()">Select Package & Customise</button>
+            <button type="button" class="cta-btn" onclick="scrollToPackages()">Select Package & Customise</button>
         </div>
         <div class="swiper swiper-container" data-aos="fade-left" data-aos-duration="1000">
             <div class="swiper-wrapper">
@@ -323,7 +273,6 @@
             <div class="swiper-button-next" style="color: #FFF;"></div>
             <div class="swiper-button-prev" style="color: #FFF;"></div>
         </div>
-        <button type="button" class="cta-btn gold-btn hero-cta-mobile" onclick="scrollToPackages()">Select Package & Customise</button>
     </section>
 
     <!-- SHOWCASE -->
@@ -362,10 +311,7 @@
             <div class="about-card" data-aos="fade-up" data-aos-delay="200">
                 <h3 style="font-size: 1.6rem; margin-bottom: 15px;">EXPERIENCE THAT MATTERS:</h3>
                 <p>Having spent 20 years in real estate, we understand the paramount importance of quality and speed to get your listing on the market. The less time an agent spends in listing preparation, the faster they get paid.</p>
-                <button type="button" class="about-read-more-btn" onclick="toggleAboutCard(this)">Read more ▾</button>
-                <div class="about-expandable-content">
-                    <p>We assist in integrating AI to your business to minimise your manual input while maximising your marketing output. Still shots, video walkthroughs, drone suites, virtual staging, and personalised videography, it can be as simple or as wild as you like.</p>
-                </div>
+                <p>We assist in integrating AI to your business to minimise your manual input while maximising your marketing output. Still shots, video walkthroughs, drone suites, virtual staging, and personalised videography, it can be as simple or as wild as you like.</p>
                 <div class="highlight-box">
                     <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Built for REA-Compliant Marketing</h3>
                     <p style="color: var(--text-grey); font-size: 0.95rem; margin-bottom: 0;">All media is true to life. Virtual staging, digital enhancements and AI digital twin videos are always clearly labelled, created with Real Estate Authority advertising guidelines in mind.</p>
@@ -373,11 +319,7 @@
             </div>
             <div class="about-card" data-aos="fade-up" data-aos-delay="300">
                 <h3 style="font-size: 1.6rem; margin-bottom: 15px;">AI AVATAR HANDOVER & DIGITAL TWIN:</h3>
-                <p>Our digital avatar handoff process gives agents a completely hands-off solution. Choose an avatar video and your listing is presented by your own digital twin, an AI avatar that looks and sounds just like you.</p>
-                <button type="button" class="about-read-more-btn" onclick="toggleAboutCard(this)">Read more ▾</button>
-                <div class="about-expandable-content">
-                    <p>Leave it to us to complete branded campaign assets, video presentations, and listing collateral, delivered straight to you ready to publish. This will save you hours behind a camera or sitting through tedious video edits.</p>
-                </div>
+                <p>Our digital avatar handoff process gives agents a completely hands-off solution. Choose an avatar video and your listing is presented by your own digital twin, an AI avatar that looks and sounds just like you. Leave it to us to complete branded campaign assets, video presentations, and listing collateral, delivered straight to you ready to publish. This will save you hours behind a camera or sitting through tedious video edits.</p>
                 <div class="highlight-box" style="border-left-color: var(--text-grey);">
                     <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Christchurch & Canterbury Wide</h3>
                     <p style="color: var(--text-grey); font-size: 0.95rem; margin-bottom: 0;">Full-service coverage with rapid online portal file delivery.</p>
@@ -390,14 +332,7 @@
     <section id="booking">
         <h2 class="section-title" data-aos="fade-up" data-aos-offset="0" id="booking-title">Packages & Custom Booking</h2>
         <div class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-aos-offset="0" id="booking-subtitle">Step 1: Select A Master Package</div>
-        
-        <div class="pkg-quick-select-pills">
-            <button type="button" class="pkg-pill-nav" onclick="scrollToPackageCard('premier')">Premier $599</button>
-            <button type="button" class="pkg-pill-nav active" onclick="scrollToPackageCard('showcase')">★ Signature $1,099</button>
-            <button type="button" class="pkg-pill-nav" onclick="scrollToPackageCard('elite')">Elite $1,599</button>
-        </div>
-
-        <div class="packages-grid" id="packages-container-grid">
+        <div class="packages-grid">
             <div class="pkg-card" onclick="selectPackage('premier', 599)" id="pkg-premier" data-aos="fade-up" data-aos-delay="100" data-aos-offset="0">
                 <div class="pkg-label">Package 01</div>
                 <div class="pkg-title">Premier Essentials</div>
@@ -447,6 +382,13 @@
             </div>
         </div>
 
+        <!-- Priority Partner Office Block -->
+        <div class="partner-office-block">
+            <h3>Bringing your whole office on board?</h3>
+            <p>Get priority scheduling, one point of contact, and consistent branding across every listing.</p>
+            <button type="button" class="cta-btn gold-btn" onclick="openPartnerModal()">Become a Priority Partner Office</button>
+        </div>
+
         <div class="addons-section" id="addons-panel">
             <div class="addons-header-bar">
                 <div class="addons-header-left">
@@ -463,14 +405,6 @@
             </div>
             <div class="addons-grid" id="addons-grid-container"></div>
         </div>
-
-        <!-- Priority Partner Office Block -->
-        <div class="partner-office-block">
-            <h3>Bringing your whole office on board?</h3>
-            <p>Get priority scheduling, one point of contact, and consistent branding across every listing.</p>
-            <button type="button" class="cta-btn gold-btn" onclick="openPartnerModal()">Become a Priority Partner Office</button>
-        </div>
-
     </section>
 
     <!-- STICKY SUMMARY BAR -->
@@ -730,8 +664,9 @@
             <div class="flyer-body-scroll">
                 <img src="flyer-preview.webp" alt="Click Marketing Appraisal Flyer">
             </div>
-            <div class="flyer-modal-actions" id="flyer-actions-container">
-                <!-- Injected via JavaScript based on device type -->
+            <div class="flyer-modal-actions">
+                <button type="button" class="cta-btn gold-btn" onclick="openPdfAndTrack()">Print / Save PDF</button>
+                <button type="button" class="cta-btn" onclick="closeFlyerModal()">Close</button>
             </div>
         </div>
     </div>
@@ -750,16 +685,6 @@
         </div>
     </div>
 
-    <!-- QR SHARE MODAL -->
-    <div class="modal-overlay" id="qr-modal" onclick="handleQrOverlayClick(event)">
-        <div class="modal-container">
-            <button class="modal-close" onclick="closeQrModal()">&times;</button>
-            <h3>Scan to visit Click Marketing</h3>
-            <img src="qr-share.png" alt="QR code for clickmarketing.co.nz">
-            <p>www.clickmarketing.co.nz</p>
-        </div>
-    </div>
-
     <!-- REUSABLE CALENDAR POPUP -->
     <div class="calendar-popup" id="cal-popup" onclick="event.stopPropagation()">
         <div class="cal-header">
@@ -772,7 +697,7 @@
 
     <!-- FOOTER -->
     <footer id="contact">
-        <div class="logo-container" style="margin-bottom: 20px;" onclick="openQrModal()" aria-label="Show QR code to share this website">
+        <div class="logo-container" style="margin-bottom: 20px;">
             <img src="logo.png" alt="Click Marketing Logo" style="margin: 0 auto; height: 121px;">
         </div>
         <p style="color: var(--text-grey); font-family: var(--font-sub); text-transform: uppercase; letter-spacing: 1px;">Marketing Evolved, Made To Click</p>
@@ -789,9 +714,6 @@
         </div>
         <div class="footer-copy">&copy; 2026 Click Marketing. All Rights Reserved. Christchurch, NZ.</div>
     </footer>
-
-    <!-- Hidden iframe for desktop flyer printing -->
-    <iframe id="pdf-print-frame" style="display: none;"></iframe>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -822,6 +744,7 @@
         /* Scroll so an element sits just below the fixed header (all browsers/devices) */
         function scrollToElement(target, gap) {
             if (!target) return;
+            // offsetTop ignores CSS transforms (AOS), so the target is stable
             let y = 0, el = target;
             while (el) { y += el.offsetTop; el = el.offsetParent; }
             const header = document.querySelector('header');
@@ -834,127 +757,26 @@
         function scrollToHeading(sectionId) {
             const section = document.getElementById(sectionId);
             if (!section) return;
+            // Reveal AOS-animated elements first so their entrance animation doesn't hide the heading
             section.querySelectorAll('[data-aos]').forEach(el => el.classList.add('aos-animate'));
             scrollToElement(section.querySelector('h2') || section, 24);
         }
 
-        function scrollToPackages() {
-            scrollToHeading('booking');
-            if (window.innerWidth <= 900) {
-                setTimeout(centerSignatureOnMobile, 50);
-            }
-        }
+        function scrollToPackages() { scrollToHeading('booking'); }
 
-        function centerSignatureOnMobile() {
-            const grid = document.getElementById('packages-container-grid');
-            const targetCard = document.getElementById('pkg-showcase');
-            if (grid && targetCard) {
-                const scrollPos = targetCard.offsetLeft - (grid.clientWidth - targetCard.clientWidth) / 2;
-                grid.scrollLeft = Math.max(0, scrollPos);
-            }
-        }
-
-        function scrollToPackageCard(pkgKey) {
-            playSubtleCameraClick();
-            const grid = document.getElementById('packages-container-grid');
-            const targetCard = document.getElementById(`pkg-${pkgKey}`);
-            if (grid && targetCard) {
-                const scrollPos = targetCard.offsetLeft - (grid.clientWidth - targetCard.clientWidth) / 2;
-                grid.scrollTo({ left: Math.max(0, scrollPos), behavior: 'smooth' });
-            }
-        }
-
-        /* QR Share Modal Functions */
-        function openQrModal() {
-            playSubtleCameraClick();
-            if (typeof gtag === 'function') {
-                gtag('event', 'qr_share_open');
-            }
-            document.getElementById('qr-modal').classList.add('active');
-        }
-
-        function closeQrModal() {
-            document.getElementById('qr-modal').classList.remove('active');
-        }
-
-        function handleQrOverlayClick(e) {
-            if (e.target.classList.contains('modal-overlay')) closeQrModal();
-        }
-
-        /* Flyer Modal & Action Handlers */
         function downloadAppraisalFlyer() {
             playSubtleCameraClick();
             if (typeof gtag === 'function') {
                 gtag('event', 'flyer_download');
             }
-            setupFlyerActions();
             document.getElementById('flyer-modal').classList.add('active');
         }
 
-        function setupFlyerActions() {
-            const container = document.getElementById('flyer-actions-container');
-            const isMobile = ('ontouchstart' in window) || (window.innerWidth <= 900);
-            
-            if (isMobile) {
-                container.innerHTML = `
-                    <button type="button" class="cta-btn gold-btn" onclick="shareOrSaveFlyerMobile()">Save or Share PDF</button>
-                    <button type="button" class="cta-btn" onclick="closeFlyerModal()">Close</button>
-                `;
-            } else {
-                container.innerHTML = `
-                    <button type="button" class="cta-btn gold-btn" onclick="printFlyerDesktop()">Print</button>
-                    <button type="button" class="cta-btn" onclick="downloadFlyerDirect('desktop')">Download PDF</button>
-                    <button type="button" class="cta-btn" onclick="closeFlyerModal()" style="background: transparent; color: var(--text-grey); border: 1px solid var(--accent-grey);">Close</button>
-                `;
-            }
-        }
-
-        async function shareOrSaveFlyerMobile() {
+        function openPdfAndTrack() {
             if (typeof gtag === 'function') {
-                gtag('event', 'flyer_pdf_open', { method: 'share' });
+                gtag('event', 'flyer_pdf_open');
             }
-            try {
-                const res = await fetch('click_marketing_appraisal_flyer.pdf');
-                const blob = await res.blob();
-                const file = new File([blob], 'click_marketing_appraisal_flyer.pdf', { type: 'application/pdf' });
-                if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                    await navigator.share({ files: [file], title: 'Click Marketing Appraisal Flyer' });
-                } else {
-                    downloadFlyerDirect('mobile_fallback');
-                }
-            } catch (err) {
-                if (err.name !== 'AbortError') {
-                    downloadFlyerDirect('mobile_fallback');
-                }
-            }
-        }
-
-        function printFlyerDesktop() {
-            if (typeof gtag === 'function') {
-                gtag('event', 'flyer_pdf_open', { method: 'print' });
-            }
-            const iframe = document.getElementById('pdf-print-frame');
-            iframe.src = 'click_marketing_appraisal_flyer.pdf';
-            iframe.onload = function() {
-                try {
-                    iframe.contentWindow.focus();
-                    iframe.contentWindow.print();
-                } catch (e) {
-                    downloadFlyerDirect('print_fallback');
-                }
-            };
-        }
-
-        function downloadFlyerDirect(method) {
-            if (typeof gtag === 'function') {
-                gtag('event', 'flyer_pdf_open', { method: method || 'download' });
-            }
-            const link = document.createElement('a');
-            link.href = 'click_marketing_appraisal_flyer.pdf';
-            link.download = 'click_marketing_appraisal_flyer.pdf';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            window.open('click_marketing_appraisal_flyer.pdf', '_blank', 'noopener');
         }
 
         function closeFlyerModal() {
@@ -979,19 +801,6 @@
 
         function handlePrivacyOverlayClick(e) {
             if (e.target.classList.contains('modal-overlay')) closePrivacyModal();
-        }
-
-        function toggleAboutCard(btn) {
-            playSubtleCameraClick();
-            const parentCard = btn.closest('.about-card');
-            const content = parentCard.querySelector('.about-expandable-content');
-            if (content.classList.contains('expanded')) {
-                content.classList.remove('expanded');
-                btn.innerText = 'Read more ▾';
-            } else {
-                content.classList.add('expanded');
-                btn.innerText = 'Show less ▴';
-            }
         }
 
         function playShowcaseVideo() {
@@ -1211,9 +1020,7 @@
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
-                if (document.getElementById('qr-modal').classList.contains('active')) {
-                    closeQrModal();
-                } else if (document.getElementById('privacy-modal').classList.contains('active')) {
+                if (document.getElementById('privacy-modal').classList.contains('active')) {
                     closePrivacyModal();
                 } else if (document.getElementById('flyer-modal').classList.contains('active')) {
                     closeFlyerModal();
@@ -1680,92 +1487,7 @@
             }
         }
 
-        /* Duplicate trust badges for a seamless mobile loop */
-        (function () {
-            const grid = document.querySelector('.trust-grid');
-            if (!grid) return;
-            Array.from(grid.children).forEach(item => {
-                const c = item.cloneNode(true);
-                c.classList.add('trust-clone');
-                c.setAttribute('aria-hidden', 'true');
-                grid.appendChild(c);
-            });
-            /* Mobile: auto-glide + swipe/drag in either direction, looping seamlessly */
-            const mq = window.matchMedia('(max-width: 900px)');
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let paused = false, resumeTimer = null, last = null, pos = 0;
-            const SPEED = 30; // pixels per second
-            const half = () => grid.scrollWidth / 2;
-            const wrap = () => {
-                const h = half();
-                if (h <= 0) return;
-                if (grid.scrollLeft >= h) grid.scrollLeft -= h;
-                else if (grid.scrollLeft < 2) grid.scrollLeft += h;
-            };
-            const pause = () => { paused = true; clearTimeout(resumeTimer); };
-            const resume = () => { clearTimeout(resumeTimer); setTimeout(wrap, 350); resumeTimer = setTimeout(() => { wrap(); paused = false; pos = grid.scrollLeft; }, 2000); };
-            grid.addEventListener('touchstart', pause, { passive: true });
-            grid.addEventListener('touchend', resume, { passive: true });
-            grid.addEventListener('pointerdown', pause);
-            grid.addEventListener('pointerup', resume);
-            grid.addEventListener('pointercancel', resume);
-            grid.addEventListener('scroll', () => { if (paused) wrap(); }, { passive: true });
-            function step(t) {
-                if (mq.matches && !reduce && !paused) {
-                    if (last !== null) {
-                        pos += SPEED * (t - last) / 1000;
-                        const h = half();
-                        if (h > 0 && pos >= h) pos -= h;
-                        grid.scrollLeft = pos;
-                    }
-                }
-                last = t;
-                requestAnimationFrame(step);
-            }
-            requestAnimationFrame(() => { pos = Math.max(2, Math.round(half() / 7)); grid.scrollLeft = pos; });
-            requestAnimationFrame(step);
-        })();
-
-        /* Mobile Package Carousel Active Pill Observer */
-        (function () {
-            const grid = document.getElementById('packages-container-grid');
-            const pills = document.querySelectorAll('.pkg-pill-nav');
-            if (!grid || !pills.length) return;
-
-            const observer = new IntersectionObserver((entries) => {
-                if (window.innerWidth > 900) return;
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const id = entry.target.id;
-                        pills.forEach(pill => pill.classList.remove('active'));
-                        if (id === 'pkg-premier') pills[0].classList.add('active');
-                        else if (id === 'pkg-showcase') pills[1].classList.add('active');
-                        else if (id === 'pkg-elite') pills[2].classList.add('active');
-                    }
-                });
-            }, { root: grid, threshold: 0.6 });
-
-            document.querySelectorAll('.pkg-card').forEach(card => observer.observe(card));
-        })();
-
-        // Reveal AOS on load for mobile package cards
-        window.addEventListener('load', () => {
-            if (window.innerWidth <= 900) {
-                document.querySelectorAll('#booking .pkg-card').forEach(el => el.classList.add('aos-animate'));
-                centerSignatureOnMobile();
-            }
-        });
-
         calculateTotal();
-    
-        /* Open the flyer pop-up automatically when arriving with ?flyer=1 (e.g. from the business card) */
-        window.addEventListener('load', function () {
-            try {
-                if (new URLSearchParams(window.location.search).get('flyer') === '1') {
-                    setTimeout(function () { if (typeof downloadAppraisalFlyer === 'function') downloadAppraisalFlyer(); }, 400);
-                }
-            } catch (e) {}
-        });
-</script>
+    </script>
 </body>
 </html>
