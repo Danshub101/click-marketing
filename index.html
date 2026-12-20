@@ -182,6 +182,25 @@
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold-accent); }
         .modal-error-msg { display: none; background: rgba(220, 53, 69, 0.2); border: 1px solid #dc3545; color: #ff6b6b; padding: 12px 16px; border-radius: 6px; font-size: 0.9rem; margin-top: 15px; text-align: center; }
 
+        .asap-toggle-box { display: flex; gap: 12px; align-items: center; position: relative; flex-wrap: wrap; }
+        .asap-btn { background: var(--gold-accent); color: var(--bg-dark); border: none; padding: 10px 22px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        .asap-btn.inactive { background: var(--input-bg); color: var(--text-white); border: 1px solid var(--accent-grey); }
+        .date-picker-trigger { position: relative; background: var(--input-bg); border: 1px solid var(--accent-grey); color: var(--text-white); padding: 10px 16px; border-radius: 6px; font-family: var(--font-body); font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 10px; flex-grow: 1; }
+        .calendar-popup { display: none; position: absolute; top: 48px; left: 0; z-index: 4000; background: #181B22; border: 1px solid var(--gold-accent); border-radius: 8px; padding: 15px; width: 290px; box-shadow: 0 10px 25px rgba(0,0,0,0.8); }
+        .calendar-popup.active { display: block; }
+        .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .cal-title { font-family: var(--font-sub); font-weight: 700; text-transform: uppercase; font-size: 1rem; color: var(--gold-accent); }
+        .cal-nav-btn { background: var(--accent-grey); border: none; color: var(--text-white); width: 28px; height: 28px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .cal-nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 0.85rem; }
+        .cal-day-head { color: var(--text-grey); font-weight: 600; padding-bottom: 5px; }
+        .cal-day { padding: 6px; border-radius: 4px; cursor: pointer; color: var(--text-white); }
+        .cal-day:hover:not(.disabled) { background: var(--accent-grey); }
+        .cal-day.today { border: 1px solid var(--gold-accent); font-weight: 700; }
+        .cal-day.selected-day { background: var(--gold-accent) !important; color: var(--bg-dark) !important; font-weight: 700; }
+        .cal-day.empty { cursor: default; background: transparent !important; }
+        .cal-day.disabled { opacity: 0.25; cursor: not-allowed; color: var(--text-grey); }
+
         footer { padding: 60px 5% 30px; background: #070708; text-align: center; }
         .footer-socials { display: flex; justify-content: center; gap: 25px; margin: 25px 0 15px; }
         .footer-socials a { font-size: 1.8rem; color: var(--text-white); }
@@ -411,6 +430,7 @@
                 <input type="hidden" name="selected_addons" id="modal-input-addons" value="None">
                 <input type="hidden" name="total_price" id="modal-input-total" value="$1,099 NZD">
                 <input type="hidden" name="shoot_details_link" id="modal-input-details-link" value="">
+                <input type="hidden" name="go_live_date" id="modal-input-date" value="ASAP">
                 
                 <div class="form-grid">
                     <div class="form-group full">
@@ -432,6 +452,17 @@
                     <div class="form-group">
                         <label for="modal-phone">Phone *</label>
                         <input type="tel" id="modal-phone" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+()\-\s]*" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>When does this property go live?</label>
+                        <div class="asap-toggle-box">
+                            <button type="button" class="asap-btn" id="modal-asap-btn" onclick="toggleModalAsap(true)">ASAP</button>
+                            <span style="color: var(--text-grey); font-size: 0.9rem;">or pick a date</span>
+                            <div class="date-picker-trigger" id="date-trigger-btn" onclick="toggleCalendarPopup(event)">
+                                <i class="fa-regular fa-calendar-days" style="color: var(--gold-accent);"></i>
+                                <span id="selected-date-display">Select Date</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -528,6 +559,16 @@
                 <button type="button" class="cta-btn" onclick="closePrivacyModal()">Close</button>
             </div>
         </div>
+    </div>
+
+    <!-- REUSABLE CALENDAR POPUP -->
+    <div class="calendar-popup" id="cal-popup" onclick="event.stopPropagation()">
+        <div class="cal-header">
+            <button type="button" class="cal-nav-btn" id="cal-prev-btn" onclick="prevMonth()"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="cal-title" id="cal-month-year"></div>
+            <button type="button" class="cal-nav-btn" onclick="nextMonth()"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="cal-grid" id="cal-grid-days"></div>
     </div>
 
     <!-- FOOTER -->
@@ -770,7 +811,8 @@
                 address: document.getElementById('modal-address').value.trim(),
                 name: document.getElementById('modal-agent').value.trim(),
                 agency: document.getElementById('modal-agency').value.trim(),
-                email: document.getElementById('modal-email').value.trim()
+                email: document.getElementById('modal-email').value.trim(),
+                go_live: document.getElementById('modal-input-date').value
             });
             const hasAvatar = (
                 currentPackageKey === 'showcase' ||
@@ -782,6 +824,84 @@
                 params.set('avatar', '1');
             }
             return `https://www.clickmarketing.co.nz/shoot-details.html?${params.toString()}`;
+        }
+
+        const todayDateObj = new Date();
+        const startYear = todayDateObj.getFullYear();
+        const startMonth = todayDateObj.getMonth();
+        const todayDay = todayDateObj.getDate();
+        let currYear = startYear;
+        let currMonth = startMonth;
+        let selectedGoLive = null;
+        const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+
+        function toggleModalAsap(isAsap) {
+            playSubtleCameraClick();
+            if (isAsap) {
+                document.getElementById('modal-asap-btn').classList.remove('inactive');
+                document.getElementById('selected-date-display').innerText = 'Select Date';
+                document.getElementById('modal-input-date').value = 'ASAP';
+                selectedGoLive = null;
+                closeCalendarPopup();
+            }
+        }
+        function toggleCalendarPopup(e) {
+            e.stopPropagation();
+            playSubtleCameraClick();
+            const popup = document.getElementById('cal-popup');
+            document.getElementById('date-trigger-btn').appendChild(popup);
+            if (selectedGoLive) { currYear = selectedGoLive.year; currMonth = selectedGoLive.month; }
+            else { currYear = startYear; currMonth = startMonth; }
+            popup.classList.toggle('active');
+            if (popup.classList.contains('active')) renderCalendar();
+        }
+        function closeCalendarPopup() {
+            const popup = document.getElementById('cal-popup');
+            if (popup) popup.classList.remove('active');
+        }
+        document.addEventListener('click', function(e) {
+            const popup = document.getElementById('cal-popup');
+            if (popup && !popup.contains(e.target) && !e.target.closest('#date-trigger-btn')) closeCalendarPopup();
+        });
+        function renderCalendar() {
+            document.getElementById('cal-month-year').innerText = `${monthNames[currMonth]} ${currYear}`;
+            document.getElementById('cal-prev-btn').disabled = (currYear === startYear && currMonth === startMonth);
+            const grid = document.getElementById('cal-grid-days');
+            grid.innerHTML = `<div class="cal-day-head">M</div><div class="cal-day-head">T</div><div class="cal-day-head">W</div><div class="cal-day-head">T</div><div class="cal-day-head">F</div><div class="cal-day-head">S</div><div class="cal-day-head">S</div>`;
+            const firstDay = new Date(currYear, currMonth, 1).getDay();
+            const offset = (firstDay === 0) ? 6 : firstDay - 1;
+            const daysInMonth = new Date(currYear, currMonth + 1, 0).getDate();
+            for (let i = 0; i < offset; i++) grid.innerHTML += `<div class="cal-day empty"></div>`;
+            for (let d = 1; d <= daysInMonth; d++) {
+                const isPast = (currYear < startYear) || (currYear === startYear && currMonth < startMonth) || (currYear === startYear && currMonth === startMonth && d < todayDay);
+                const isToday = (currYear === startYear && currMonth === startMonth && d === todayDay);
+                const isSelected = selectedGoLive && (selectedGoLive.year === currYear && selectedGoLive.month === currMonth && selectedGoLive.day === d);
+                if (isPast) grid.innerHTML += `<div class="cal-day disabled">${d}</div>`;
+                else {
+                    let cls = 'cal-day' + (isSelected ? ' selected-day' : (isToday ? ' today' : ''));
+                    grid.innerHTML += `<div class="${cls}" onclick="selectCalendarDate(${d})">${d}</div>`;
+                }
+            }
+        }
+        function prevMonth() {
+            if (currYear === startYear && currMonth === startMonth) return;
+            playSubtleCameraClick(); currMonth--;
+            if (currMonth < 0) { currMonth = 11; currYear--; }
+            renderCalendar();
+        }
+        function nextMonth() {
+            playSubtleCameraClick(); currMonth++;
+            if (currMonth > 11) { currMonth = 0; currYear++; }
+            renderCalendar();
+        }
+        function selectCalendarDate(day) {
+            playSubtleCameraClick();
+            const dateVal = `${day} ${monthNames[currMonth]} ${currYear}`;
+            selectedGoLive = { day: day, month: currMonth, year: currYear };
+            document.getElementById('selected-date-display').innerText = dateVal;
+            document.getElementById('modal-input-date').value = dateVal;
+            document.getElementById('modal-asap-btn').classList.add('inactive');
+            closeCalendarPopup();
         }
 
         function dismissStickyBar() {
@@ -801,6 +921,7 @@
         }
 
         function closeBookingModal() {
+            closeCalendarPopup();
             document.getElementById('booking-modal').classList.remove('active');
         }
 
@@ -833,6 +954,7 @@
                 } else if (document.getElementById('flyer-modal').classList.contains('active')) {
                     closeFlyerModal();
                 } else {
+                    closeCalendarPopup();
                     closeBookingModal();
                     closePartnerModal();
                 }
