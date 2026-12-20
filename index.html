@@ -70,7 +70,7 @@
             background: rgba(11, 11, 12, 0.95); position: fixed; width: 100%; top: 0; z-index: 1000;
             border-bottom: 1px solid var(--accent-grey); backdrop-filter: blur(10px);
         }
-        .logo-container img { height: 121px; width: auto; display: block; filter: contrast(1.4); mix-blend-mode: screen; transition: height 0.3s ease; }
+        .logo-container img { height: 121px; width: auto; display: block; filter: contrast(1.4); mix-blend-mode: screen; transition: height 0.3s ease; cursor: pointer; }
         .header-actions { display: flex; align-items: center; gap: 15px; }
         nav ul { display: flex; list-style: none; gap: 30px; }
         nav a { font-family: var(--font-sub); font-size: 1.05rem; text-transform: uppercase; letter-spacing: 1px; }
@@ -106,7 +106,7 @@
         .section-title { font-size: 2.8rem; margin-bottom: 10px; text-align: center; }
         .section-subtitle { text-align: center; color: var(--text-grey); font-family: var(--font-sub); text-transform: uppercase; margin-bottom: 50px; font-size: 1.2rem; letter-spacing: 1.5px; }
 
-             .trust-bar { background: #111215; border-top: 1px solid var(--accent-grey); border-bottom: 1px solid var(--accent-grey); padding: 25px 0; overflow: hidden; }
+        .trust-bar { background: #111215; border-top: 1px solid var(--accent-grey); border-bottom: 1px solid var(--accent-grey); padding: 25px 0; overflow: hidden; }
         .trust-track { display: flex; width: max-content; animation: trustScroll 32s linear infinite; }
         .trust-bar:hover .trust-track { animation-play-state: paused; }
         .trust-grid { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 28px; padding-right: 28px; }
@@ -118,7 +118,6 @@
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
-
 
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
         .about-card { background: var(--card-bg); padding: 40px; border-radius: 6px; border: 1px solid var(--accent-grey); }
@@ -169,7 +168,7 @@
         .modal-pkg-summary h3 { font-size: 1.4rem; }
         .modal-pkg-summary .price { font-family: var(--font-heading); font-size: 2rem; color: var(--gold-accent); }
 
-        /* Custom Modal Styles for Flyer and Privacy */
+        /* Custom Modal Styles for Flyer, Privacy and Share */
         #flyer-modal .modal-container { max-width: 760px; max-height: 90vh; display: flex; flex-direction: column; }
         #flyer-modal .flyer-body-scroll { overflow-y: auto; max-height: 75vh; margin: 15px 0 20px; border: 1px solid var(--accent-grey); border-radius: 6px; }
         #flyer-modal .flyer-body-scroll img { width: 100%; height: auto; display: block; }
@@ -179,6 +178,8 @@
         #privacy-modal .modal-container { max-width: 820px; max-height: 90vh; display: flex; flex-direction: column; }
         #privacy-modal iframe { width: 100%; height: 70vh; border: none; border-radius: 6px; background: var(--bg-dark); margin: 15px 0 20px; }
         #privacy-modal .privacy-modal-actions { display: flex; justify-content: flex-end; }
+
+        #share-modal { z-index: 3500; }
 
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
         .form-group { display: flex; flex-direction: column; gap: 6px; }
@@ -228,6 +229,7 @@
             .partner-office-block { padding: 25px 15px; }
             #flyer-modal .modal-container, #privacy-modal .modal-container { padding: 25px 15px; }
             #privacy-modal iframe { height: 60vh; }
+            .calendar-popup { left: auto; right: 0; width: 270px; }
         }
     </style>
 </head>
@@ -235,7 +237,7 @@
     <!-- HEADER -->
     <header>
         <div class="logo-container">
-            <a href="#"><img src="logo.png" alt="Click Marketing Logo"></a>
+            <a href="javascript:void(0)" onclick="openShareModal(event)" aria-label="Share Click Marketing"><img src="logo.png" alt="Click Marketing Logo"></a>
         </div>
         <nav>
             <ul>
@@ -285,7 +287,7 @@
         </div>
     </div>
 
-        <!-- TRUST STRIP -->
+    <!-- TRUST STRIP -->
     <div class="trust-bar">
         <div class="trust-track">
             <div class="trust-grid">
@@ -308,7 +310,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- ABOUT SECTION -->
     <section id="about">
@@ -579,6 +580,20 @@
         </div>
     </div>
 
+    <!-- SHARE MODAL -->
+    <div class="modal-overlay" id="share-modal" onclick="if (event.target === this) closeShareModal()">
+        <div class="modal-container" style="max-width: 380px; text-align: center;">
+            <button class="modal-close" onclick="closeShareModal()">&times;</button>
+            <img src="apple-touch-icon.png" alt="Click Marketing" style="width: 110px; height: 110px; border-radius: 22px; margin: 10px auto 18px; display: block; border: 1px solid var(--accent-grey);">
+            <h2 style="font-size: 1.7rem; margin-bottom: 6px;">Share Click Marketing</h2>
+            <p style="color: var(--text-grey); font-size: 0.9rem; margin-bottom: 22px;">Send our website link to a colleague or friend.</p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <button type="button" class="cta-btn gold-btn" onclick="nativeShareSite()" style="width: 100%;"><i class="fa-solid fa-share-nodes" style="margin-right: 8px;"></i>Share Link</button>
+                <button type="button" class="cta-btn" id="copy-share-link-btn" onclick="copyShareLink()" style="width: 100%;"><i class="fa-regular fa-copy" style="margin-right: 8px;"></i>Copy Link</button>
+            </div>
+        </div>
+    </div>
+
     <!-- REUSABLE CALENDAR POPUP -->
     <div class="calendar-popup" id="cal-popup" onclick="event.stopPropagation()">
         <div class="cal-header">
@@ -592,7 +607,7 @@
     <!-- FOOTER -->
     <footer id="contact">
         <div class="logo-container" style="margin-bottom: 20px;">
-            <img src="logo.png" alt="Click Marketing Logo" style="margin: 0 auto; height: 121px;">
+            <a href="javascript:void(0)" onclick="openShareModal(event)" aria-label="Share Click Marketing"><img src="logo.png" alt="Click Marketing Logo" style="margin: 0 auto; height: 121px; cursor: pointer;"></a>
         </div>
         <p style="color: var(--text-grey); font-family: var(--font-sub); text-transform: uppercase; letter-spacing: 1px;">Marketing Evolved, Made To Click</p>
         <p style="color: var(--text-grey); margin-top: 5px; font-size: 0.95rem;">Contact: <a href="mailto:info@clickmarketing.co.nz" style="color: var(--gold-accent);">info@clickmarketing.co.nz</a></p>
@@ -606,7 +621,7 @@
             <a href="https://youtube.com/@clickmarketingnz" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
             <a href="https://www.tiktok.com/@clickmarketingnz" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
         </div>
-<div class="footer-copy">&copy; 2026 Click Marketing. All Rights Reserved. Christchurch, New Zealand.</div>
+        <div class="footer-copy">&copy; 2026 Click Marketing. All Rights Reserved. Christchurch, New Zealand.</div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -638,7 +653,6 @@
         /* Scroll so an element sits just below the fixed header (all browsers/devices) */
         function scrollToElement(target, gap) {
             if (!target) return;
-            // offsetTop ignores CSS transforms (AOS), so the target is stable
             let y = 0, el = target;
             while (el) { y += el.offsetTop; el = el.offsetParent; }
             const header = document.querySelector('header');
@@ -651,12 +665,18 @@
         function scrollToHeading(sectionId) {
             const section = document.getElementById(sectionId);
             if (!section) return;
-            // Reveal AOS-animated elements first so their entrance animation doesn't hide the heading
             section.querySelectorAll('[data-aos]').forEach(el => el.classList.add('aos-animate'));
             scrollToElement(section.querySelector('h2') || section, 24);
         }
 
-        function scrollToPackages() { scrollToHeading('booking'); }
+        function scrollToPackages() {
+            const section = document.getElementById('booking');
+            if (section) {
+                section.querySelectorAll('[data-aos]').forEach(el => el.classList.add('aos-animate'));
+            }
+            const pkg1 = document.getElementById('pkg-premier');
+            scrollToElement(pkg1 || section, 24);
+        }
 
         function downloadAppraisalFlyer() {
             playSubtleCameraClick();
@@ -679,6 +699,35 @@
 
         function handleFlyerOverlayClick(e) {
             if (e.target.classList.contains('modal-overlay')) closeFlyerModal();
+        }
+
+        function openShareModal(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            playSubtleCameraClick();
+            const copyBtn = document.getElementById('copy-share-link-btn');
+            if (copyBtn) copyBtn.innerHTML = '<i class="fa-regular fa-copy" style="margin-right: 8px;"></i>Copy Link';
+            document.getElementById('share-modal').classList.add('active');
+        }
+        function closeShareModal() {
+            document.getElementById('share-modal').classList.remove('active');
+        }
+        async function nativeShareSite() {
+            const shareData = {
+                title: 'Click Marketing',
+                text: 'Real estate photography, video walkthroughs, drone & AI avatar marketing in Christchurch.',
+                url: 'https://www.clickmarketing.co.nz/'
+            };
+            if (navigator.share) {
+                try { await navigator.share(shareData); } catch (err) {}
+            } else {
+                copyShareLink();
+            }
+        }
+        async function copyShareLink() {
+            const url = 'https://www.clickmarketing.co.nz/';
+            try { await navigator.clipboard.writeText(url); } catch (err) {}
+            const copyBtn = document.getElementById('copy-share-link-btn');
+            if (copyBtn) copyBtn.innerHTML = '<i class="fa-solid fa-check" style="margin-right: 8px;"></i>Link Copied!';
         }
 
         function openPrivacyModal(e) {
@@ -967,12 +1016,13 @@
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
-                if (document.getElementById('privacy-modal').classList.contains('active')) {
+                if (document.getElementById('share-modal').classList.contains('active')) {
+                    closeShareModal();
+                } else if (document.getElementById('privacy-modal').classList.contains('active')) {
                     closePrivacyModal();
                 } else if (document.getElementById('flyer-modal').classList.contains('active')) {
                     closeFlyerModal();
                 } else {
-                    closeCalendarPopup();
                     closeBookingModal();
                     closePartnerModal();
                 }
