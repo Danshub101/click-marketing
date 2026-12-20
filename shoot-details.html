@@ -69,6 +69,7 @@
         .prefilled-banner .label { font-family: var(--font-sub); text-transform: uppercase; color: var(--gold-accent); font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 4px; }
         .prefilled-banner .addr { font-size: 1.15rem; font-weight: 600; color: var(--text-white); }
         .prefilled-banner .meta { color: var(--text-grey); font-size: 0.9rem; margin-top: 2px; }
+        .prefilled-banner .go-live { color: var(--gold-accent); font-weight: 600; font-size: 0.9rem; margin-top: 6px; }
 
         .section-title-bar { font-family: var(--font-sub); text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold-accent); font-size: 0.9rem; margin: 24px 0 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 5px; }
 
@@ -83,9 +84,6 @@
         .pill-btn { background: var(--input-bg); border: 1px solid var(--accent-grey); color: var(--text-white); padding: 10px 20px; border-radius: 20px; font-family: var(--font-body); font-size: 0.9rem; cursor: pointer; transition: all 0.2s ease; }
         .pill-btn.active { background: var(--gold-accent); color: var(--bg-dark); border-color: var(--gold-accent); font-weight: 600; }
 
-        .asap-toggle-box { display: flex; gap: 12px; align-items: center; position: relative; flex-wrap: wrap; }
-        .asap-btn { background: var(--gold-accent); color: var(--bg-dark); border: none; padding: 10px 22px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-        .asap-btn.inactive { background: var(--input-bg); color: var(--text-white); border: 1px solid var(--accent-grey); }
         .date-picker-trigger { position: relative; background: var(--input-bg); border: 1px solid var(--accent-grey); color: var(--text-white); padding: 10px 16px; border-radius: 6px; font-family: var(--font-body); font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 10px; flex-grow: 1; min-width: 180px; }
 
         .calendar-popup { display: none; position: absolute; top: 48px; left: 0; z-index: 4000; background: #181B22; border: 1px solid var(--gold-accent); border-radius: 8px; padding: 15px; width: 290px; box-shadow: 0 10px 25px rgba(0,0,0,0.8); }
@@ -157,6 +155,7 @@
                 <div class="label">Shoot Details For</div>
                 <div class="addr" id="summary-address"></div>
                 <div class="meta" id="summary-meta"></div>
+                <div class="go-live" id="summary-go-live" style="display: none;"></div>
             </div>
 
             <form action="https://formspree.io/f/xdavjrqq" method="POST" id="details-form" novalidate onsubmit="handleDetailsSubmit(event)">
@@ -197,18 +196,6 @@
                     </div>
                 </div>
 
-                <div class="form-group full" style="margin-bottom: 10px;">
-                    <label>When does this property go live?</label>
-                    <div class="asap-toggle-box">
-                        <button type="button" class="asap-btn" id="sd-asap-btn" onclick="toggleAsap(true)">ASAP</button>
-                        <span style="color: var(--text-grey); font-size: 0.9rem;">or pick a date</span>
-                        <div class="date-picker-trigger" id="date-trigger-btn" onclick="toggleCalendarPopup(event, 'goLive')">
-                            <i class="fa-regular fa-calendar-days" style="color: var(--gold-accent);"></i>
-                            <span id="selected-date-display">Select Date</span>
-                        </div>
-                    </div>
-                </div>
-
                 <div class="section-title-bar">PROPERTY ACCESS</div>
 
                 <div class="form-group full" style="margin-bottom: 15px;">
@@ -229,7 +216,7 @@
                     </div>
                     <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                         <span style="color: var(--text-grey); font-size: 0.85rem;">Or pick staging date:</span>
-                        <div class="date-picker-trigger" id="stage-date-trigger-btn" onclick="toggleCalendarPopup(event, 'staging')">
+                        <div class="date-picker-trigger" id="stage-date-trigger-btn" onclick="toggleCalendarPopup(event)">
                             <i class="fa-regular fa-calendar-days" style="color: var(--gold-accent);"></i>
                             <span id="selected-stage-date-display">Pick Staging Date</span>
                         </div>
@@ -334,11 +321,11 @@
         </div>
     </main>
 
-    <!-- REUSABLE CALENDAR POPUP -->
+    <!-- STAGING DATE CALENDAR POPUP -->
     <div class="calendar-popup" id="cal-popup" onclick="event.stopPropagation()">
         <div class="cal-header">
             <button type="button" class="cal-nav-btn" id="cal-prev-btn" onclick="prevMonth()"><i class="fa-solid fa-chevron-left"></i></button>
-            <div class="cal-title" id="cal-month-year">OCTOBER 2026</div>
+            <div class="cal-title" id="cal-month-year"></div>
             <button type="button" class="cal-nav-btn" onclick="nextMonth()"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
         <div class="cal-grid" id="cal-grid-days"></div>
@@ -369,8 +356,7 @@
         let currYear = startYear;
         let currMonth = startMonth;
         const todayDay = todayDateObj.getDate();
-        let activeCalendarMode = 'goLive';
-        let selectedDates = { goLive: null, staging: null };
+        let selectedStagingDate = null;
         const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
 
         function openPrivacyModal(e) {
@@ -397,7 +383,12 @@
             const name    = (params.get('name') || '').trim();
             const agency  = (params.get('agency') || '').trim();
             const email   = (params.get('email') || '').trim();
+            const goLive  = (params.get('go_live') || '').trim();
             const hasAvatar = params.get('avatar') === '1';
+
+            if (goLive) {
+                document.getElementById('sd-input-date').value = goLive;
+            }
 
             if (address && email) {
                 document.getElementById('agent-identity-fields').style.display = 'none';
@@ -416,8 +407,13 @@
                 he.value = email; he.disabled = false;
 
                 document.getElementById('sd-replyto').value = email;
-                document.getElementById('summary-address').innerText = address;
-                document.getElementById('summary-meta').innerText = [name, agency].filter(Boolean).join(' · ') || email;
+                document.getElementById('summary-address').textContent = address;
+                document.getElementById('summary-meta').textContent = [name, agency].filter(Boolean).join(' · ') || email;
+                if (goLive) {
+                    const glEl = document.getElementById('summary-go-live');
+                    glEl.textContent = `Going live: ${goLive}`;
+                    glEl.style.display = 'block';
+                }
                 document.getElementById('prefilled-summary').style.display = 'block';
                 updateEmailSubject();
             } else {
@@ -427,6 +423,14 @@
                 if (email) {
                     document.getElementById('sd-email').value = email;
                     document.getElementById('sd-replyto').value = email;
+                }
+                if (goLive) {
+                    const glEl = document.getElementById('summary-go-live');
+                    document.getElementById('summary-address').textContent = address || 'Your Booking';
+                    document.getElementById('summary-meta').textContent = '';
+                    glEl.textContent = `Going live: ${goLive}`;
+                    glEl.style.display = 'block';
+                    document.getElementById('prefilled-summary').style.display = 'block';
                 }
                 updateEmailSubject();
             }
@@ -474,29 +478,13 @@
             }
         }
 
-        function toggleAsap(isAsap) {
-            if (isAsap) {
-                document.getElementById('sd-asap-btn').classList.remove('inactive');
-                document.getElementById('selected-date-display').innerText = 'Select Date';
-                document.getElementById('sd-input-date').value = 'ASAP';
-                selectedDates.goLive = null;
-                closeCalendarPopup();
-            }
-        }
-
-        function toggleCalendarPopup(e, mode) {
+        function toggleCalendarPopup(e) {
             e.stopPropagation();
-            activeCalendarMode = mode || 'goLive';
             const popup = document.getElementById('cal-popup');
-            const trigger = (activeCalendarMode === 'staging')
-                ? document.getElementById('stage-date-trigger-btn')
-                : document.getElementById('date-trigger-btn');
-            trigger.appendChild(popup);
-
-            const activeDate = selectedDates[activeCalendarMode];
-            if (activeDate) {
-                currYear = activeDate.year;
-                currMonth = activeDate.month;
+            document.getElementById('stage-date-trigger-btn').appendChild(popup);
+            if (selectedStagingDate) {
+                currYear = selectedStagingDate.year;
+                currMonth = selectedStagingDate.month;
             } else {
                 currYear = startYear;
                 currMonth = startMonth;
@@ -511,7 +499,7 @@
 
         document.addEventListener('click', function(e) {
             const popup = document.getElementById('cal-popup');
-            if (popup && !popup.contains(e.target) && !e.target.closest('#date-trigger-btn') && !e.target.closest('#stage-date-trigger-btn')) {
+            if (popup && !popup.contains(e.target) && !e.target.closest('#stage-date-trigger-btn')) {
                 closeCalendarPopup();
             }
         });
@@ -524,13 +512,12 @@
             const firstDay = new Date(currYear, currMonth, 1).getDay();
             const offset = (firstDay === 0) ? 6 : firstDay - 1;
             const daysInMonth = new Date(currYear, currMonth + 1, 0).getDate();
-            const activeSel = selectedDates[activeCalendarMode];
 
             for (let i = 0; i < offset; i++) grid.innerHTML += `<div class="cal-day empty"></div>`;
             for (let d = 1; d <= daysInMonth; d++) {
                 const isPast = (currYear < startYear) || (currYear === startYear && currMonth < startMonth) || (currYear === startYear && currMonth === startMonth && d < todayDay);
                 const isToday = (currYear === startYear && currMonth === startMonth && d === todayDay);
-                const isSelected = activeSel && (activeSel.year === currYear && activeSel.month === currMonth && activeSel.day === d);
+                const isSelected = selectedStagingDate && (selectedStagingDate.year === currYear && selectedStagingDate.month === currMonth && selectedStagingDate.day === d);
                 if (isPast) {
                     grid.innerHTML += `<div class="cal-day disabled">${d}</div>`;
                 } else {
@@ -554,23 +541,17 @@
 
         function selectCalendarDate(day) {
             const dateVal = `${day} ${monthNames[currMonth]} ${currYear}`;
-            selectedDates[activeCalendarMode] = { day: day, month: currMonth, year: currYear };
-            if (activeCalendarMode === 'staging') {
-                document.getElementById('selected-stage-date-display').innerText = dateVal;
-                document.getElementById('sd-input-staged').value = `Staging date: ${dateVal}`;
-                document.getElementById('staged-pill-group').querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-            } else {
-                document.getElementById('selected-date-display').innerText = dateVal;
-                document.getElementById('sd-input-date').value = dateVal;
-                document.getElementById('sd-asap-btn').classList.add('inactive');
-            }
+            selectedStagingDate = { day: day, month: currMonth, year: currYear };
+            document.getElementById('selected-stage-date-display').innerText = dateVal;
+            document.getElementById('sd-input-staged').value = `Staging date: ${dateVal}`;
+            document.getElementById('staged-pill-group').querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
             closeCalendarPopup();
         }
 
         function setStagedPill(value, btnEl) {
             btnEl.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
             btnEl.classList.add('active');
-            selectedDates.staging = null;
+            selectedStagingDate = null;
             document.getElementById('selected-stage-date-display').innerText = 'Pick Staging Date';
             document.getElementById('sd-input-staged').value = value;
         }
@@ -618,7 +599,7 @@
                 } else {
                     stagedGroup.style.display = 'none';
                     document.getElementById('sd-input-staged').value = 'Not staged';
-                    selectedDates.staging = null;
+                    selectedStagingDate = null;
                     const sp = document.getElementById('staged-pill-group').querySelectorAll('.pill-btn');
                     sp.forEach(b => b.classList.remove('active'));
                     sp[0].classList.add('active');
